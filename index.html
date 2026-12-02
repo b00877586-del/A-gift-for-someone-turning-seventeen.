@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Magical Birthday</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- الخلفية الكونية -->
+    <div class="universe">
+        <div class="nebula nebula-one"></div>
+        <div class="nebula nebula-two"></div>
+        <div class="nebula nebula-three"></div>
+
+        <div id="stars"></div>
+        <div id="shooting-stars"></div>
+        <div id="particles"></div>
+    </div>
+
+
+    <!-- شاشة البداية -->
+    <section class="screen active" id="intro">
+
+        <div class="intro-content">
+
+            <span class="eyebrow">A LITTLE MAGIC FOR YOU</span>
+
+            <h1>
+                هناك عالم ينتظركِ...
+            </h1>
+
+            <p>
+                خلف هذا الباب حكاية صغيرة،
+                لم تكتشفها عيناكِ بعد.
+            </p>
+
+            <button class="main-btn" onclick="goTo('world')">
+                <span>افتحي الباب</span>
+                <span class="arrow">✦</span>
+            </button>
+
+        </div>
+
+        <div class="scroll-hint">✧</div>
+
+    </section>
+
+
+    <!-- العالم الرئيسي -->
+    <section class="screen" id="world">
+
+        <div class="section-content">
+
+            <span class="eyebrow">WELCOME TO YOUR WORLD</span>
+
+            <h1>اختاري بابًا...</h1>
+
+            <p>كل باب يخفي عالمًا مختلفًا.</p>
+
+            <div class="doors">
+
+                <button class="door" onclick="openRoom('room1')">
+
+                    <div class="door-icon">🎁</div>
+
+                    <h3>صندوق المفاجآت</h3>
+
+                    <p>أشياء صغيرة تنتظركِ</p>
+
+                </button>
+
+
+                <button class="door" onclick="openRoom('room2')">
+
+                    <div class="door-icon">✧</div>
+
+                    <h3>عالم الكلمات</h3>
+
+                    <p>رحلة بين اللغات والمعاني</p>
+
+                </button>
+
+
+                <button class="door" onclick="openRoom('room3')">
+
+                    <div class="door-icon">🔮</div>
+
+                    <h3>الغرفة السرية</h3>
+
+                    <p>لغز ينتظر الحل</p>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- غرفة المفاجآت -->
+    <section class="screen" id="room1">
+
+        <div class="section-content">
+
+            <span class="eyebrow">THE SECRET BOXES</span>
+
+            <h1>ثلاثة صناديق سحرية</h1>
+
+            <p>اختاري صندوقًا واحدًا واكتشفي ما بداخله.</p>
+
+            <div class="boxes">
+
+                <button class="box" onclick="revealBox(this, 0)">
+                    <span>🎁</span>
+                </button>
+
+                <button class="box" onclick="revealBox(this, 1)">
+                    <span>🎁</span>
+                </button>
+
+                <button class="box" onclick="revealBox(this, 2)">
+                    <span>🎁</span>
+                </button>
+
+            </div>
+
+            <div class="result-card" id="box-result">
+                اختاري أحد الصناديق...
+            </div>
+
+            <button class="back-btn" onclick="goTo('world')">
+                العودة إلى العالم
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- غرفة اللغات -->
+    <section class="screen" id="room2">
+
+        <div class="section-content">
+
+            <span class="eyebrow">WORDS AROUND THE WORLD</span>
+
+            <h1>الكلمات لها سحرها</h1>
+
+            <p>كل لغة نافذة تطل على عالم مختلف.</p>
+
+            <div class="language-card">
+
+                <span class="language-label" id="language">
+                    ENGLISH
+                </span>
+
+                <h2 id="word">Wonder</h2>
+
+                <div class="divider"></div>
+
+                <p id="translation">الدهشة</p>
+
+            </div>
+
+            <button class="main-btn" onclick="nextWord()">
+                اكتشفي كلمة أخرى ✧
+            </button>
+
+            <button class="back-btn" onclick="goTo('world')">
+                العودة إلى العالم
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- الغرفة السرية -->
+    <section class="screen" id="room3">
+
+        <div class="section-content">
+
+            <span class="eyebrow">THE MYSTERY ROOM</span>
+
+            <h1>اقتربتِ من النهاية...</h1>
+
+            <p>لكن عليكِ حل هذا اللغز أولًا.</p>
+
+            <div class="quiz-card">
+
+                <div class="crystal">🔮</div>
+
+                <h2>
+                    ما الشيء الذي كلما أخذتِ منه كبر؟
+                </h2>
+
+                <div class="answers">
+
+                    <button onclick="checkAnswer('الظل')">
+                        الظل
+                    </button>
+
+                    <button onclick="checkAnswer('الحفرة')">
+                        الحفرة
+                    </button>
+
+                    <button onclick="checkAnswer('الكتاب')">
+                        الكتاب
+                    </button>
+
+                </div>
+
+                <p id="quiz-result"></p>
+
+            </div>
+
+            <button class="back-btn" onclick="goTo('world')">
+                العودة إلى العالم
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- النهاية -->
+    <section class="screen" id="ending">
+
+        <div class="ending-content">
+
+            <span class="eyebrow">THE FINAL SURPRISE</span>
+
+            <h1>لقد وصلتِ إلى النهاية!</h1>
+
+            <div class="birthday-card">
+
+                <div class="birthday-star">✧</div>
+
+                <h2>Happy Birthday!</h2>
+
+                <p>
+                    سنة جديدة من عمركِ بدأت...
+
+                    أتمنى أن تكون مليئة بالفرص الجميلة،
+                    والاكتشافات المدهشة،
+                    والأشياء التي تجعلكِ تبتسمين.
+
+                    وأن تجدي في أيامكِ القادمة
+                    ما يستحق أن يُحكى.
+                </p>
+
+                <div class="final-signature">
+                    صُنعت هذه التجربة خصيصًا لكِ.
+                </div>
+
+            </div>
+
+            <button class="main-btn" onclick="createConfetti()">
+                اضغطي هنا للاحتفال ✨
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+              </html>
